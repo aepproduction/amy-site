@@ -135,6 +135,15 @@ footer .wrap{padding-block:34px;text-align:center;color:var(--muted);font-size:1
 footer .nm{font-family:var(--display);color:var(--fg);font-size:17px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* CONTACT FORM */
+.cform{max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px}
+.cform label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
+.cform input,.cform textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-family:var(--sans);font-size:16px;border-radius:2px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent)}
+.cform textarea{min-height:130px;resize:vertical}
+.cform button{justify-self:center;cursor:pointer;border:none;margin-top:6px}
+.cform .hp{position:absolute;left:-9999px;opacity:0}
+.cform-status{margin-top:14px;font-size:15px;color:var(--accent);min-height:1.2em;text-align:center}
 </style>
 
 <header class="nav"><div class="wrap">
@@ -152,7 +161,7 @@ footer .nm{font-family:var(--display);color:var(--fg);font-size:17px}
     <h1>Amy P.<br>Barron</h1>
     <div class="role">Content &amp; Creative Executive</div>
     <p class="vp">I build content engines and tell stories that make people care.</p>
-    <p class="avail">Across broadcast, streaming, digital, and mission-driven media.<br>Available for full-time, fractional, interim, and consulting work.<br>Based in Los Angeles · Open to remote and on-site roles nationwide, including New England.</p>
+    <p class="avail">Across broadcast, streaming, digital, and mission-driven media.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#contact">Let's talk</a>
       <a class="btn btn-ghost" href="#work">View work</a>
@@ -240,11 +249,26 @@ footer .nm{font-family:var(--display);color:var(--fg);font-size:17px}
 <section class="cta" id="contact"><div class="wrap">
   <h2>Let's talk.</h2>
   <p>Whether you're building a content slate, launching a brand studio, shaping a mission-driven campaign, or looking for a creative leader who can hold the vision and make it real, I'd love to connect.</p>
-  <div class="chips">Full-time · Fractional · Interim · Consulting &amp; Advisory</div>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="https://www.linkedin.com/in/amypbarron" target="_blank" rel="noopener">Connect on LinkedIn</a>
-    <a class="btn btn-ghost" href="#contact">amypbarron@gmail.com</a>
-  </div>
+  <form class="cform" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR-ACCESS-KEY-HERE">
+    <input type="hidden" name="subject" value="New message from amypbarron.com">
+    <input type="hidden" name="from_name" value="amypbarron.com contact form">
+    <div>
+      <label for="cf-name">Name</label>
+      <input id="cf-name" type="text" name="name" required autocomplete="name">
+    </div>
+    <div>
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" type="email" name="email" required autocomplete="email">
+    </div>
+    <div>
+      <label for="cf-msg">Message</label>
+      <textarea id="cf-msg" name="message" required></textarea>
+    </div>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <button type="submit" class="btn btn-primary">Send message</button>
+    <div class="cform-status" id="cf-status"></div>
+  </form>
 </div></section>
 
 <footer><div class="wrap">
@@ -254,3 +278,19 @@ footer .nm{font-family:var(--display);color:var(--fg);font-size:17px}
 </div></footer>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<script>
+(function(){
+  var f=document.querySelector('.cform'); if(!f) return;
+  var s=document.getElementById('cf-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); s.textContent='Sending\u2026';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.success){f.reset(); s.textContent='Thank you. Your message has been sent.';}
+        else{s.textContent='Something went wrong, please try again.';}
+      })
+      .catch(function(){s.textContent='Something went wrong, please try again.';});
+  });
+})();
+</script>
